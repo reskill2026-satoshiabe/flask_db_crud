@@ -1,0 +1,135 @@
+{% extends 'layout.html' %}
+
+{% block side %}
+<h6>部署検索</h6>
+<form action="{{url_for('employee.index')}}" method="GET">
+    <select class="form-select" name="search_dept_id">
+        <option value="0" {{ 'selected' if search_dept_id == 0 }}>すべて</option>
+        {% for department in departments %}
+        <option value="{{department.dept_id}}" {{ 'selected' if search_dept_id == department.dept_id }}>{{department.dept_name}}</option>
+        {% endfor %}
+    </select>
+    <button class="btn btn-primary mt-2">部署検索</button>
+</form>
+
+<hr>
+
+<h6>部署検索</h6>
+<form action="{{url_for('employee.index')}}" method="GET">
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="search_dept_id" value="0" {{ 'checked' if search_dept_id == 0 }}>
+        <label class="form-check-label">すべて</label>
+    </div>
+    
+    {% for department in departments %}
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="search_dept_id" value="{{department.dept_id}}" {{ 'checked' if search_dept_id == department.dept_id }}>
+            <label class="form-check-label">{{department.dept_name}}</label>
+        </div>
+    {% endfor %}
+    <button class="btn btn-primary mt-2">部署検索</button>
+</form>
+
+<hr>
+
+<h6>性別検索</h6>
+<a href="{{url_for('employee.index', search_gender=0)}}">すべて</a>
+<a href="{{url_for('employee.index', search_gender=1)}}">男性</a>
+<a href="{{url_for('employee.index', search_gender=2)}}">女性</a>
+
+<hr>
+
+<form action="{{ url_for('employee.index') }}" method="GET">
+    <div class="input-group">
+        <input type="text" class="form-control" placeholder="氏名検索..." name="search_emp_name_keyword">
+        <button class="btn btn-primary" type="submit">
+            <i class="fas fa-search"></i> 検索
+        </button>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block body %}
+<h1>従業員一覧</h1>
+
+<a href="{{ url_for('employee.new') }}" class="btn btn-secondary btn-lg">
+    <i class="bi bi-plus-lg me-1"></i>新規追加
+</a>
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+<div class="infopostit-container">
+    <div class="infopostit infopostit-red">
+        <p>dept_nameは、employeeテーブルの外部キーdept_id経由で、departmentテーブルにリレーションシップを貼ったことで表示できる。</p>
+    </div>
+    
+    <div class="infopostit infopostit-blue">
+        <p>genderは、1,2を男性,女性に変換する@propertyを作り、それを使って、表示している。</p>
+    </div>
+
+    <div class="infopostit infopostit-blue">
+        <p>commはNULL(NONE)が含まれるため、ifを使ってNULL(NONE)の場合は0.0に表示を変更</p>
+    </div>
+
+    <div class="infopostit infopostit-red">
+        <p>mgr_nameは、外部キーdept_id経由のdepartmentテーブルから、さらにdepartmentテーブルの外部キーmgr_id経由で、emp_nameを表示している。</p>
+    </div>
+    
+    <div class="infopostit infopostit-red">
+        <p>１つ前と動きは全く同じ。しかし、@propertyを使って、テーブル連携をスマートに表現している。</p>
+    </div>
+</div>
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th></th>
+            <th>emp_id</th>
+            <th>dept_id</th>
+            <th><span class="blink-red blink-sharp">dept_name</span></th>
+            <th>emp_name</th>
+            <th>birthday</th>
+            <th>hiredate</th>
+            <th><span class="blink-blue blink-sharp">gender</span></th>
+            <th>sal</th>
+            <th><span class="blink-blue blink-sharp">comm</span></th>
+            <th><span class="blink-red blink-sharp">mgr_name</span></th>
+            <th><span class="blink-red blink-sharp">mgr_name</span></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td><a href="{{url_for('employee.show', emp_id=employee.emp_id)}}">詳細</a></td>
+            <td>{{employee.emp_id}}</td>
+            <td>{{employee.dept_id}}</td>
+            <td><a href="{{url_for('department.show', dept_id=employee.dept_id)}}">{{employee.department.dept_name}}</a></td>
+            <td>{{employee.emp_name}}</td>
+            <td>{{employee.birthday}}</td>
+            <td>{{employee.hiredate}}</td>
+            <td>{{employee.gender_label}}</td>
+            <td>{{employee.sal}}</td>
+            <td>{% if employee.comm %}{{employee.comm}}{% else %}0.0{% endif %}</td>
+            <td>
+                {% if employee.department and employee.department.mgr_employee %}
+                <a href="{{url_for('employee.show', emp_id=employee.department.mgr_employee.emp_id)}}">{{employee.department.mgr_employee.emp_name}}</a>
+                {% else %}
+                <span></span>
+                {% endif %}
+            </td>
+            <td>
+                {% if employee.department and employee.department.mgr_employee %}
+                <a href="{{url_for('employee.show', emp_id=employee.department.mgr_employee.emp_id)}}">{{employee.mgr_name}}</a>
+                {% else %}
+                <span></span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+{% endblock %}

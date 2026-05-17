@@ -1,0 +1,85 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>従業員 新規追加</h1>
+
+<form action="{{url_for('employee.create')}}" method="POST">
+
+<table class="table table-bordered align-middle">
+    <tbody>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">emp_id</th>
+        <td>自動採番</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">dept_name</th>
+        <td>
+            <select class="form-select" name="dept_id">
+                {% for department in departments %}
+                <option value="{{department.dept_id}}">{{department.dept_name}}</option>
+                {% endfor %}
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">emp_name</th>
+        <td><input type="text" name="emp_name" placeholder="名前..." style="width: 100%;" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">birthday</th>
+        <td><input type="date" name="birthday" value="{{default_birthday}}" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">hiredate</th>
+        <td><input type="date" name="hiredate" value="{{today}}" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">sal</th>
+        <td>
+            <input class="form-check-input" type="radio" name="gender" value="1" checked>
+            <label class="form-check-label">男性</label>
+            <input class="form-check-input" type="radio" name="gender" value="2">
+            <label class="form-check-label">女性</label>
+        </td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">sal</th>
+        <td><input type="text" name="sal" placeholder="0.0"></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">comm</th>
+        <td><input type="number" name="comm" placeholder="0.0"></td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="container text-center">
+    <div class="row">
+        <div class="col">
+            <a href="{{url_for('employee.index')}}">キャンセル</a>
+        </div>
+        <div class="col">
+            <button class="btn btn-secondary" type="submit">登録</button>
+        </div>
+    </div>
+</div>
+
+</form>
+
+<div class="modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+            </div>
+            <div class="modal-body">
+                <p>データを登録しました</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary">確認</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

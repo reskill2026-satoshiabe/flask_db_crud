@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>部署一覧</h1>
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+<div class="infopostit-container">
+    <div class="infopostit infopostit-red">
+        <p>mgr_nameは、departmentテーブルの外部キーmgr_id経由で、employeeテーブルにリレーションシップを貼ったことで表示できる。</p>
+    </div>
+    
+    <div class="infopostit infopostit-red">
+        <p>(注: adept_idをparent_dept_idに変更している)parent_dept_nameは、departmentテーブルの外部キーparent_dept_id経由で、departmentテーブルに自己参照リレーションシップを貼ったことで表示できる。</p>
+    </div>
+</div>
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th></th>
+            <th>dept_id</th>
+            <th>dept_name</th>
+            <th>loc</th>
+            <th>mgr_id</th>
+            <th><span class="blink-red blink-sharp">mgr_name</span></th>
+            <th>parent_dept_id</th>
+            <th><span class="blink-red blink-sharp">parent_dept_name</span></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for department in departments %}
+        <tr>
+            <td><a href="{{url_for('department.show', dept_id=department.dept_id)}}">詳細</a></td>
+            <td>{{department.dept_id}}</td>
+            <td>{{department.dept_name}}</td>
+            <td>{{department.loc}}</td>
+            <td>{% if department.mgr_id %}{{ department.mgr_id }}{% endif %}</td>
+            <td>{{department.mgr_employee.emp_name}}</td>
+            <td>{{department.parent_dept_id}}</td>
+            <td>{{department.parent_department.dept_name}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+{% endblock %}

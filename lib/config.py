@@ -1,0 +1,8 @@
+# DB接続情報
+DB_USER = 'postgres'
+DB_PASSWORD = 'postgres'
+DB_HOST = '172.19.48.1:5432'
+DB_NAME = 'reskill2026-python'
+SQLALCHEMY_DATABASE_URI = f'postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}'
+
+SQLALCHEMY_TRACK_MODIFICATIONS = False

@@ -1,0 +1,115 @@
+h1,h2,h3,h4,h5,h6{
+    color: blue;
+}
+.danger {
+    background-color: #ffc0cb;
+    padding: 5px;
+}
+.success {
+    background-color: #98fb98;
+    padding: 5px;
+}
+a{
+    margin: 0px 10px 10px 0px;
+}
+
+/* 通常時のメニュー（黒にする） */
+.nav-underline .nav-link {
+    color: #000000 !important; /* 強制的に黒 */
+}
+
+/* アクティブ時のメニュー（青にして、下線も青にする） */
+.nav-underline .nav-link.active {
+    color: #0d6efd !important;       /* Bootstrap標準の青 */
+    border-bottom-color: #0d6efd !important; /* 下線の色も青に */
+}
+
+/* ホバーした時（お好みで：少し青っぽくするなど） */
+.nav-underline .nav-link:hover {
+    color: #0a58ca !important;
+}
+
+/* 解説に注視してもらうために */
+.infobox-container {
+    display: flex;
+    gap: 15px; /* ボックスとボックスの間の隙間 */
+}
+.infobox{
+    margin-top: 25px;
+    margin-bottom: 25px;
+    
+    padding: 0.5em 1em;
+    background: -moz-linear-gradient(#ffb03c, #ff708d);
+    background: -webkit-linear-gradient(#ffb03c, #ff708d);
+    background: linear-gradient(to right, #ffb03c, #ff708d);
+    color: #FFF;
+
+    width: 250px;
+}
+.infopostit-container {
+    display: flex;
+    gap: 15px; /* ボックスとボックスの間の隙間 */
+}
+.infopostit {
+padding: 0.5em 1em;
+    margin: 2em 0;
+    color: #232323; /* どの背景色でも文字が読みやすい濃いグレー */
+    width: 250px;
+    border-left-style: solid;
+    border-left-width: 10px;
+}
+/* 赤系 */
+.infopostit.infopostit-red {
+    background: #fff0f2;
+    border-left-color: #ff6b81;
+}
+/* 青系 */
+.infopostit.infopostit-blue {
+    background: #f0f7ff;
+    border-left-color: #54a0ff;
+}
+/* 橙系 */
+.infopostit.infopostit-orange {
+    background: #fff8f0;
+    border-left-color: #ff9f43;
+}
+.infobox p, .infopostit p {
+    margin: 0; 
+    padding: 0;
+}
+
+
+/* 点滅させるための処理 */
+.blink-red{
+    color:red;
+}
+.blink-blue{
+    color: blue;
+}
+.blink-orange{
+    color: orange;
+}
+.blink-smooth {
+    /* 1.5秒かけて、無限に（infinite）、交互に（alternate）アニメーションを繰り返す */
+    animation: blinkSmooth 1.5s infinite alternate;
+}
+@keyframes blinkSmooth {
+    0% {
+        opacity: 1; /* 完全に表示 */
+    }
+    100% {
+        opacity: 0; /* 完全に透明 */
+    }
+}
+.blink-sharp {
+    /* steps(1) を指定することで、なめらかに変化せず一瞬で切り替わる */
+    animation: blinkSharp 1s steps(1) infinite;
+}
+@keyframes blinkSharp {
+    0%, 100% {
+        opacity: 1; /* アニメーションの開始と終了時は表示 */
+    }
+    50% {
+        opacity: 0; /* 中間（0.5秒時点）で非表示 */
+    }
+}

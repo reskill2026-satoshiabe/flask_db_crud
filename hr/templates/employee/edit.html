@@ -1,0 +1,102 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>従業員 編集</h1>
+
+<form action="{{url_for('employee.update', emp_id=employee.emp_id)}}" method="POST">
+
+<table class="table table-bordered align-middle">
+    <tbody>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">emp_id</th>
+        <td>{{employee.emp_id}}</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">dept_name</th>
+        <td>
+            <select class="form-select" name="dept_id">
+                {% for department in departments %}
+                <option value="{{department.dept_id}}" {{ 'selected' if department.dept_id==employee.dept_id }}>{{department.dept_name}}</option>
+                {% endfor %}
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">emp_name</th>
+        <td><input type="text" name="emp_name" value="{{employee.emp_name}}" style="width: 100%;" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">birthday</th>
+        <td><input type="date" name="birthday" value="{{employee.birthday}}" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">hiredate</th>
+        <td><input type="date" name="hiredate" value="{{employee.hiredate}}" required></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">sal</th>
+        <td>
+            <input class="form-check-input" type="radio" name="gender" value="1" {{ 'checked' if employee.gender==1 }}>
+            <label class="form-check-label">男性</label>
+            <input class="form-check-input" type="radio" name="gender" value="2" {{ 'checked' if employee.gender==2 }}>
+            <label class="form-check-label">女性</label>
+        </td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">sal</th>
+        <td><input type="text" name="sal" value="{{employee.sal}}"></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">comm</th>
+        <td><input type="number" name="comm" value="{{employee.comm}}"></td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light">qualification</th>
+        <td>
+            {% set held_qualification_ids = employee.qualifications_held_by_this_employee | map(attribute='qualification_id') | list %}
+
+            {% for q in qualifications %}
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="{{ q.qualification_id }}" name="held_qualification_ids"
+                        {{ 'checked' if q.qualification_id in held_qualification_ids }}>
+                    <label class="form-check-label">
+                        {{ q.name }}
+                    </label>
+                </div>
+            {% endfor %}
+        </td>
+    </tr>
+    
+    </tbody>
+</table>
+
+<div class="container text-center">
+    <div class="row">
+        <div class="col">
+            <a href="{{url_for('employee.show', emp_id=employee.emp_id)}}">キャンセル</a>
+        </div>
+        <div class="col">
+            <button class="btn btn-secondary" type="submit">登録</button>
+        </div>
+    </div>
+</div>
+
+</form>
+
+<div class="modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"></h5>
+            </div>
+            <div class="modal-body">
+                <p>データを登録しました</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary">確認</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

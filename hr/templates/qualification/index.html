@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>資格一覧</h1>
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th></th>
+            <th>id</th>
+            <th>name</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for qualification in qualifications %}
+        <tr>
+            <td><a href="{{url_for('qualification.show', qualification_id=qualification.qualification_id)}}">詳細</a></td>
+            <td>{{qualification.qualification_id}}</td>
+            <td>{{qualification.name}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

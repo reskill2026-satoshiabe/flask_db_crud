@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>資格詳細</h1>
+
+<h2>{{qualification.name}}</h2>
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-bordered align-middle">
+    <tbody>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">qualifiaction_id</th>
+        <td>{{qualification.qualification_id}}</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">dept_name</th>
+        <td>{{qualification.name}}</td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+{% if qualification.employees_with_this_qualification %}
+<h2>この資格を持つ従業員</h2>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>emp_id</th>
+            <th>emp_name</th>
+            <th>acquisition_date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for qe in qualification.employees_with_this_qualification %}
+        <tr>
+            <td>{{qe.employee.emp_id}}</td>
+            <td>{{qe.employee.emp_name}}</td>
+            <td>{{qe.acquisition_date}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+{% else %}
+<h5>この資格を持つ従業員は未だ社内に居ません</h5>
+{% endif %}
+
+<a href="{{url_for('qualification.index')}}">一覧に戻る</a>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<h1>部署詳細</h1>
+
+<h2>{{department.dept_name}}</h2>
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+<div class="infopostit-container">
+    <div class="infopostit infopostit-red">
+        <p>mgr_nameは、departmentテーブルの外部キーmgr_id経由で、employeeテーブルにリレーションシップを貼ったことで表示できる。</p>
+    </div>
+</div>
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-bordered align-middle">
+    <tbody>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">dept_id</th>
+        <td>{{department.dept_id}}</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">dept_name</th>
+        <td>{{department.dept_name}}</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">loc</th>
+        <td>{{department.loc}}</td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;">mgr_id</th>
+        <td>
+            {% if department.mgr_id %}
+            {{department.mgr_id}}
+            {% else %}
+            <span></span>
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <th scope="row" class="bg-light" style="width: 25%;"><span class="blink-red blink-sharp">mgr_name</span></th>
+        <td>
+            {% if department.mgr_employee %}
+            <a href="{{url_for('employee.show', emp_id=department.mgr_employee.emp_id)}}">{{department.mgr_employee.mgr_name}}</a>
+            {% else %}
+            <span></span>
+            {% endif %}
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h4 style="color:red">所属従業員</h4>
+
+{% if department.belong_employees %}
+
+<!-- 実務上は不要な 部分 ↓↓ここから↓↓ -->
+<div class="infopostit-container">
+    <div class="infopostit infopostit-red">
+        <p>この表は、今表示している部署(dept_id)に対し、employeeテーブルの外部キーdept_idに紐づく従業員を逆引きで一覧表示している。</p>
+    </div>
+</div>
+<!-- ↑↑ここまで↑↑ -->
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>emp_id</th>
+            <th>emp_name</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for employee in department.belong_employees %}
+        <tr>
+            <td>{{employee.emp_id}}</td>
+            <td>{{employee.emp_name}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% else %}
+<h5>この部署に所属する従業員は未だ社内に居ません</h5>
+{% endif %}
+
+<a href="{{url_for('department.index')}}">一覧に戻る</a>
+{% endblock %}
